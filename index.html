@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+
+<!-- BLOQUEIO DE ZOOM (correto ficar no HTML) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>🎉 SHOW DO MILHÃO • SICOOB 🎉</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<main>
+
+  <!-- TELA INICIAL -->
+  <section class="screen active screen-video" id="videoScreen">
+
+    <video autoplay muted loop class="video-full" id="introVideo">
+      <source src="assets/intro-video.mp4" type="video/mp4">
+    </video>
+
+    <audio id="introAudio" src="assets/intro-music.mp3" loop></audio>
+
+    <div class="video-cta pulse" id="startCTA">
+      TOQUE NA TELA PARA INICIAR 👆
+    </div>
+
+    <div id="secretToggle"></div>
+
+  </section>
+
+  <!-- ESCOLHA DE IDADE -->
+  <section class="screen" id="ageScreen">
+    <div class="card slide-in">
+      <h2>Escolha sua faixa etária</h2>
+      <button onclick="startQuiz('minor')">Até 15 anos 🧒</button>
+      <button onclick="startQuiz('adult')">16 anos ou mais 👨</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quizScreen">
+    <div class="card slide-in">
+
+      <div class="timer-container">
+        <div class="timer">
+          ⏱️ <span id="timeText">15</span>s
+        </div>
+        <div class="time-bar">
+          <div id="timeProgress"></div>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <h2 id="question"></h2>
+      </div>
+
+      <div id="options"></div>
+
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section class="screen" id="feedbackScreen">
+    <div class="card feedback">
+      <h2 id="feedbackTitle"></h2>
+      <p id="feedbackText"></p>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="screen" id="resultScreen">
+    <div class="card slide-in">
+      <h2>Resultado Final 🎉</h2>
+      <p id="score"></p>
+      <button onclick="restartQuiz()">Iniciar novo quiz</button>
+    </div>
+  </section>
+
+  <!-- TELA BRINDE -->
+  <section class="screen" id="prizeScreen">
+    <div class="prize-card">
+
+      <div class="mascote-area">
+        <video autoplay loop muted playsinline class="mascot-full" id="prizeVideo">
+          <source src="assets/video-brinde.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="prize-content">
+        <p class="prize-title">
+          🎉 Parabéns! Você ganhou um brinde!<br>
+          Poste uma foto com nosso mascote e marque os perfis abaixo 🎁
+        </p>
+
+        <div class="qr-area qr-multiple">
+
+          <div class="qr-wrapper">
+            <img src="assets/qrcode-sicoobcn.jpg" class="qr-code">
+            <div class="social-info">
+              <p class="social-handle">@sicoobcn</p>
+              <p class="hashtags">
+                #Showdomilhãosicoob<br>
+                #milhãodofuturo
+              </p>
+            </div>
+          </div>
+
+          <div class="qr-wrapper">
+            <img src="assets/qrcode-credicanoas.jpg" class="qr-code">
+            <div class="social-info">
+              <p class="social-handle">@credicanoas</p>
+              <p class="hashtags">
+                #SicoobNoShowTech<br>
+                #InovaçãoComSicoob
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <button onclick="restartQuiz()">Iniciar novo quiz</button>
+      </div>
+
+      <div class="overlay" id="confettiOverlay" style="display:none;"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
